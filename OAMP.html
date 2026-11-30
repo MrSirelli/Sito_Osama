@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSAMA ABDUL MOHAMED PRODUCTION</title>
+<meta name="description" content="OSAMA ABDUL MOHAMED PRODUCTION: cortometraggi indipendenti, poco budget e idee confuse.">
+<meta property="og:title" content="OSAMA ABDUL MOHAMED PRODUCTION">
+<meta property="og:description" content="Cortometraggi indipendenti, poco budget e idee confuse.">
+<meta name="theme-color" content="#0b0806">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --base: #1a130d;        /* base della pellicola */
+    --nero: #0b0806;        /* fotogrammi e bordi */
+    --crema: #efe3c8;       /* testo, tono carta ingiallita */
+    --spento: #b5a584;      /* testo secondario */
+    --ambra: #e8a33d;       /* luce del proiettore */
+    --seppia: #3a2a1a;
+    --display: "Limelight", Georgia, "Times New Roman", serif;
+    --testo: "Courier Prime", "Courier New", Courier, monospace;
+    /* foro della pellicola (SVG inline) */
+    --foro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='26'%3E%3Crect x='8' y='6' width='18' height='14' rx='3' fill='%23efe3c8'/%3E%3C/svg%3E");
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--base);
+    color: var(--crema);
+    font-family: var(--testo);
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--ambra); outline-offset: 3px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* Grana e vignettatura: la "patina" di una vecchia copia */
+  body::before {
+    content: ""; position: fixed; inset: -50%; z-index: 50; pointer-events: none; opacity: .13;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .85 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grana .9s steps(4) infinite;
+  }
+  body::after {
+    content: ""; position: fixed; inset: 0; z-index: 49; pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%);
+  }
+  @keyframes grana {
+    0% { transform: translate(0,0); } 25% { transform: translate(-3%,2%); }
+    50% { transform: translate(2%,-3%); } 75% { transform: translate(-2%,-1%); }
+    100% { transform: translate(0,0); }
+  }
+
+  /* Striscia di pellicola con fori */
+  .striscia {
+    height: 26px; background: var(--nero) var(--foro) 0 0 / 34px 26px repeat-x;
+  }
+
+  /* Intestazione */
+  header { background: var(--nero); border-bottom: 1px solid var(--seppia); position: relative; z-index: 2; }
+  nav { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; padding: .9rem 0; }
+  .marchio { display: flex; align-items: center; gap: .9rem; text-decoration: none; }
+  .pfp {
+    position: relative; width: 52px; height: 52px; border-radius: 50%;
+    border: 2px solid var(--ambra); background: var(--seppia);
+    display: grid; place-items: center; overflow: hidden; flex: none;
+    font-family: var(--display); color: var(--ambra); font-size: 1.4rem;
+  }
+  .pfp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .marchio span.nome { font-family: var(--display); font-size: clamp(1rem, 2.4vw, 1.35rem); line-height: 1.15; letter-spacing: .02em; max-width: 22ch; }
+  nav ul { list-style: none; display: flex; gap: 1.6rem; padding: 0; flex-wrap: wrap; }
+  nav ul a { text-decoration: none; color: var(--spento); font-weight: 700; }
+  nav ul a:hover { color: var(--ambra); }
+
+  /* Hero: l'inquadratura sullo schermo */
+  .hero { padding: 3rem 0 4rem; }
+  .schermo {
+    position: relative;
+    background:
+      radial-gradient(ellipse at 50% 45%, rgba(232,163,61,.28), transparent 62%),
+      linear-gradient(180deg, #2a1d12, #120c07);
+    border: 10px solid var(--nero);
+    border-radius: 14px;
+    box-shadow: inset 0 0 90px rgba(0,0,0,.85), 0 0 0 2px var(--seppia);
+    padding: clamp(2.5rem, 8vw, 5.5rem) clamp(1.2rem, 5vw, 4rem);
+    text-align: center;
+    min-height: 380px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .schermo .titolo-carta {
+    font-size: 1rem; color: var(--ambra); font-style: italic; margin-bottom: 1rem;
+  }
+  .schermo h1 {
+    font-family: var(--display); font-weight: 400;
+    font-size: clamp(2.5rem, 8vw, 5.4rem); line-height: 1.05; max-width: 15ch;
+    text-shadow: 0 0 22px rgba(232,163,61,.35);
+    animation: accensione 1.6s ease-out both;
+  }
+  .schermo p { color: var(--spento); max-width: 44ch; margin-top: 1.3rem; }
+  @keyframes accensione {
+    0% { opacity: 0; } 12% { opacity: .9; } 18% { opacity: .2; } 30% { opacity: 1; } 38% { opacity: .65; } 100% { opacity: 1; }
+  }
+  .azioni { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-top: 2rem; }
+  .btn {
+    display: inline-block; padding: .7rem 1.6rem; border-radius: 4px;
+    background: var(--ambra); color: #1a0f03; font-weight: 700; text-decoration: none;
+    border: 2px solid var(--ambra);
+  }
+  .btn:hover { background: transparent; color: var(--ambra); }
+  .btn.secondario { background: transparent; color: var(--crema); border-color: var(--spento); }
+  .btn.secondario:hover { border-color: var(--ambra); color: var(--ambra); }
+
+  /* Sezioni */
+  section { padding: 4rem 0; }
+  section.alt { background: var(--nero); }
+  h2 { font-family: var(--display); font-weight: 400; font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.15; margin-bottom: .6rem; }
+  .intro { color: var(--spento); max-width: 56ch; margin-bottom: 2.5rem; }
+
+  /* Corti: ogni corto è un tratto di pellicola */
+  .corti { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 2.2rem 1.6rem; }
+  .corto a { text-decoration: none; display: block; }
+  .nastro { background: #000; border-radius: 3px; padding: 0 0 .4rem; }
+  .nastro .striscia { background-color: #000; height: 26px; }
+  .locandina {
+    aspect-ratio: 4 / 3; margin: 0 .55rem;
+    display: flex; align-items: flex-end; padding: 1rem;
+    font-family: var(--display); font-size: 1.5rem; line-height: 1.1;
+    position: relative; overflow: hidden;
+    filter: sepia(.55) contrast(1.05) brightness(.92);
+    transition: filter .3s;
+  }
+  .locandina::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,.6));
+  }
+  .locandina::after {
+    content: "▶"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 3.4rem; height: 3.4rem; border-radius: 50%;
+    background: rgba(0,0,0,.6); color: var(--crema); border: 2px solid var(--crema);
+    display: grid; place-items: center; padding-left: .2rem; font-size: 1.05rem;
+  }
+  .corto a:hover .locandina { filter: sepia(0) contrast(1.05) brightness(1); }
+  .corto a:hover .locandina::after { background: var(--ambra); border-color: var(--ambra); color: #1a0f03; }
+  .l1 { background: linear-gradient(135deg, #7a3a5a, #1d1530); }
+  .l2 { background: linear-gradient(135deg, #2f7a74, #0e2530); }
+  .l3 { background: linear-gradient(135deg, #a05f22, #2a1a10); }
+  .l4 { background: linear-gradient(135deg, #4a5aa8, #141b3f); }
+  .locandina span { position: relative; z-index: 1; }
+  .corto h3 { font-size: 1.15rem; margin-top: 1rem; }
+  .dati { color: var(--ambra); font-size: .95rem; }
+  .corto p.trama { margin-top: .35rem; font-size: .98rem; color: var(--spento); max-width: 40ch; }
+
+  /* Persone: provini in bianco e nero */
+  .persone { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 2rem 1.5rem; }
+  .persona { background: var(--nero); border: 1px solid var(--seppia); border-radius: 4px; padding: 1.4rem 1.2rem 1.5rem; }
+  .avatar {
+    width: 88px; height: 88px; border-radius: 50%;
+    background: radial-gradient(circle, #4a3a28, #1d140c);
+    border: 3px solid var(--spento); color: var(--crema);
+    filter: grayscale(1);
+    display: grid; place-items: center;
+    font-family: var(--display); font-size: 1.9rem; margin-bottom: 1rem;
+  }
+  .persona h3 { font-size: 1.1rem; }
+  .ruolo { color: var(--ambra); font-size: .95rem; font-weight: 700; }
+  .persona p { color: var(--spento); font-size: .95rem; margin-top: .4rem; }
+
+  /* Contatti */
+  .contatti { text-align: center; }
+  .contatti .intro { margin-left: auto; margin-right: auto; }
+  .social { margin-top: 1.8rem; display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+  .social a { color: var(--spento); }
+  .social a:hover { color: var(--ambra); }
+
+  footer { background: var(--nero); color: var(--spento); font-size: .9rem; text-align: center; padding: 1.6rem 0 1.8rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    body::before, .schermo h1 { animation: none; }
+  }
+  @media (max-width: 560px) {
+    .schermo { border-width: 6px; }
+  }
+  /* ---- Corti: pulsante, copertina YouTube, stato ---- */
+  html { scroll-padding-top: 1rem; }
+  .corto { display: flex; flex-direction: column; }
+  .corto .apri { all: unset; display: block; cursor: pointer; width: 100%; }
+  .corto .apri:focus-visible { outline: 3px solid var(--ambra); outline-offset: 4px; }
+  .locandina { aspect-ratio: 16 / 9; }
+  .locandina img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .locandina span { text-shadow: 0 2px 8px #000; }
+  .corto .apri:hover .locandina { filter: sepia(0) contrast(1.05) brightness(1); }
+  .corto .apri:hover .locandina::after { background: var(--ambra); border-color: var(--ambra); color: #1a0f03; }
+  .corto.senza-video .apri { cursor: default; }
+  .corto.senza-video .locandina::after { display: none; }
+  .corto.senza-video .locandina { filter: sepia(.55) brightness(.7) saturate(.7); }
+  .corto.senza-video .apri:hover .locandina { filter: sepia(.55) brightness(.7) saturate(.7); }
+
+  /* ---- Persone: foto opzionale ---- */
+  .avatar { position: relative; overflow: hidden; }
+  .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  footer p + p { margin-top: .4rem; }
+  footer .su { font-size: .9rem; }
+  footer .su a { color: var(--ambra); }
+  @media (max-width: 560px) { .hero { padding: 2rem 0 3rem; } .schermo { min-height: 300px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="striscia" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav aria-label="Navigazione principale">
+      <a class="marchio" href="#top">
+        <!-- LOGO: metti il file "logo.png" nella stessa cartella di index.html.
+             Finché il file non c'è, resta visibile la lettera "O". -->
+        <span class="pfp"><span aria-hidden="true">O</span><img src="logo.jpg" alt="Logo di OSAMA ABDUL MOHAMED PRODUCTION" onerror="this.remove()"></span>
+        <span class="nome">OSAMA ABDUL MOHAMED PRODUCTION</span>
+      </a>
+      <ul>
+        <li><a href="#corti">Corti</a></li>
+        <li><a href="#persone">Persone</a></li>
+        <li><a href="#contatti">Contatti</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="striscia" aria-hidden="true"></div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="schermo">
+      <div class="titolo-carta">Poco budget</div>
+      <h1>Cortometraggi</h1>
+      <p>E idee confuse</p>
+      <div class="azioni">
+        <a class="btn" href="#corti">Guarda i corti</a>
+        <a class="btn secondario" href="#contatti">Unisciti a noi</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="striscia" aria-hidden="true"></div>
+  <section id="corti" class="alt">
+    <div class="wrap">
+      <h2>I nostri corti</h2>
+      <p class="intro">Dal primo al più recente. Clicca su un fotogramma per guardare il corto.</p>
+
+      <!-- COME AGGIUNGERE UN VIDEO:
+           incolla il link di YouTube dentro data-video="..." del corto giusto.
+           Esempio: data-video="https://www.youtube.com/watch?v=ABCDEFGHIJK"
+           Funzionano anche i link youtu.be/... e youtube.com/shorts/...
+           La copertina viene presa da YouTube in automatico.
+           Cliccando sul fotogramma si apre il video su YouTube.
+           Se lasci data-video vuoto, il fotogramma non si può cliccare. -->
+      <div class="corti">
+        <article class="corto" data-video="https://youtu.be/LV50ej4k3Oc?si=GxdONqYF3WriG8XU">
+          <a class="apri" href="#" aria-label="Guarda su YouTube: Probabilità">
+            <div class="nastro">
+              <div class="striscia" aria-hidden="true"></div>
+              <div class="locandina l1"><img alt="" hidden><span>Probabilità</span></div>
+              <div class="striscia" aria-hidden="true"></div>
+            </div>
+          </a>
+          <h3>Probabilità</h3>
+          <div class="dati">2025 · 3 min · Thriller</div>
+          <p class="trama">Una partita di poker mortale.</p>
+        </article>
+        <article class="corto" data-video="https://youtu.be/DFdxBLOFBGk?si=lnPS6w51eTdTtlCF">
+          <a class="apri" href="#" aria-label="Guarda su YouTube: Zero Zero Tette">
+            <div class="nastro">
+              <div class="striscia" aria-hidden="true"></div>
+              <div class="locandina l2"><img alt="" hidden><span>Zero Zero Tette</span></div>
+              <div class="striscia" aria-hidden="true"></div>
+            </div>
+          </a>
+          <h3>Zero Zero Tette</h3>
+          <div class="dati">2025 · 7 min · Commedia</div>
+          <p class="trama">Un agente segreto deve essere salvato da un gruppo di criminali.</p>
+        </article>
+        <article class="corto" data-video="https://youtu.be/i41R6WIBXeg?si=JwC4MEsjmGLwaYJR">
+          <a class="apri" href="#" aria-label="Guarda su YouTube: Thugcore Cowboy">
+            <div class="nastro">
+              <div class="striscia" aria-hidden="true"></div>
+              <div class="locandina l3"><img alt="" hidden><span>Thugcore Cowboy</span></div>
+              <div class="striscia" aria-hidden="true"></div>
+            </div>
+          </a>
+          <h3>Thugcore Cowboy</h3>
+          <div class="dati">2025 · 2 min · Azione</div>
+          <p class="trama">Un cowboy cerca vendetta.</p>
+        </article>
+        <article class="corto" data-video="https://youtu.be/c7T6QrlWbBs?si=1LeHio9s0LC85iVe">
+          <a class="apri" href="#" aria-label="Guarda su YouTube: Requiem">
+            <div class="nastro">
+              <div class="striscia" aria-hidden="true"></div>
+              <div class="locandina l4"><img alt="" hidden><span>Requiem</span></div>
+              <div class="striscia" aria-hidden="true"></div>
+            </div>
+          </a>
+          <h3>Requiem</h3>
+          <div class="dati">2026 · 5 min · Azione</div>
+          <p class="trama">Un guerriero deve salvare la vita di sua sorella.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <div class="striscia" aria-hidden="true"></div>
+
+  <section id="persone">
+    <div class="wrap">
+      <h2>Chi c'è dietro la camera</h2>
+      <p class="intro">Tutte le persone coinvolte nella produzione dei nostri corti.</p>
+      <!-- FOTO: metti le foto nella cartella "foto" (stelian.jpg, matteo.jpg, ...). Se manca, resta l'iniziale. -->
+
+      <div class="persone">
+        <article class="persona">
+          <div class="avatar"><span aria-hidden="true">S</span><img src="foto/stelian.jpg" alt="Foto di Stelian Laptuca" loading="lazy" onerror="this.remove()"></div>
+          <h3>Stelian Laptuca</h3>
+          <div class="ruolo">Membro fondatore, regista, effetti speciali, attore</div>
+        </article>
+        <article class="persona">
+          <div class="avatar"><span aria-hidden="true">M</span><img src="foto/matteo.jpg" alt="Foto di Matteo Isabello" loading="lazy" onerror="this.remove()"></div>
+          <h3>Matteo Isabello</h3>
+          <div class="ruolo">Membro fondatore, regista, cameraman</div>
+        </article>
+        <article class="persona">
+          <div class="avatar"><span aria-hidden="true">T</span><img src="foto/tarik.jpg" alt="Foto di Tarik Aziz" loading="lazy" onerror="this.remove()"></div>
+          <h3>Tarik Aziz</h3>
+          <div class="ruolo">Membro fondatore, attore</div>
+        </article>
+        <article class="persona">
+          <div class="avatar"><span aria-hidden="true">E</span><img src="foto/edoardo.jpg" alt="Foto di Edoardo Sirelli" loading="lazy" onerror="this.remove()"></div>
+          <h3>Edoardo Sirelli</h3>
+          <div class="ruolo">Regista, attore</div>
+        </article>
+        <article class="persona">
+          <div class="avatar"><span aria-hidden="true">C</span><img src="foto/christian.jpg" alt="Foto di Christian Hu" loading="lazy" onerror="this.remove()"></div>
+          <h3>Christian Hu</h3>
+          <div class="ruolo">Disperso</div>
+        </article>
+        <article class="persona">
+          <div class="avatar"><span aria-hidden="true">D</span><img src="foto/diego.jpg" alt="Foto di Diego Saccani" loading="lazy" onerror="this.remove()"></div>
+          <h3>Diego Saccani</h3>
+          <div class="ruolo">Cameraman, attore</div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <div class="striscia" aria-hidden="true"></div>
+
+  <section id="contatti" class="contatti">
+    <div class="wrap">
+      <h2>Vuoi girare con noi?</h2>
+      <p class="intro">Cerchiamo chiunque abbia voglia di partecipare, non serve talento o esperienza.</p>
+      <a class="btn" href="https://www.instagram.com/osama_abdul_mohamed.production?hvrq=MWc3Y2JucGRieG5vcQ==" target="_blank" rel="noopener noreferrer">Scrivici su Instagram</a>
+      <div class="social">
+        <a href="https://www.youtube.com/@OsamaAbdulMohamed" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.instagram.com/osama_abdul_mohamed.production?hvrq=MWc3Y2JucGRieG5vcQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="striscia" aria-hidden="true" style="margin-bottom:1.2rem"></div>
+  <div class="wrap">
+    <p>© 2026 OSAMA ABDUL MOHAMED PRODUCTION. Tutti i corti sono prodotti in modo indipendente.</p>
+    <p class="su"><a href="#top">Torna in cima</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Estrae l'ID del video da un link YouTube (watch, youtu.be, shorts, embed)
+  function idYouTube(url) {
+    if (!url) return null;
+    var m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/);
+    return m ? m[1] : null;
+  }
+
+  document.querySelectorAll('.corto').forEach(function (el) {
+    var id = idYouTube((el.dataset.video || '').trim());
+    var link = el.querySelector('.apri');
+    if (!id) {                       // nessun link: il fotogramma non è cliccabile
+      el.classList.add('senza-video');
+      link.removeAttribute('href');
+      link.setAttribute('aria-disabled', 'true');
+      return;
+    }
+    // Il clic apre il video direttamente su YouTube, in una nuova scheda
+    link.href = 'https://www.youtube.com/watch?v=' + id;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+
+    // Copertina presa da YouTube
+    var img = el.querySelector('.locandina img');
+    img.onload = function () { img.hidden = false; };
+    img.src = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
+  });
+})();
+</script>
+
+</body>
+</html>
